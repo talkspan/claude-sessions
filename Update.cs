@@ -13,7 +13,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: AssemblyVersion("1.1.0")]
+[assembly: AssemblyVersion("1.1.1")]
 
 static class Updater {
   const string Latest = "https://api.github.com/repos/talkspan/claude-sessions/releases/latest";

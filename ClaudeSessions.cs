@@ -193,8 +193,8 @@ class MainForm : Form {
     Shown += delegate {
       SendMessage(search.Handle, 0x1501, (IntPtr)1, "Search conversations, folders or what you asked...");
       SetWindowTheme(list.Handle, "Explorer", null);
+      Updater.Check(this);   // in the background, so start it before the slow part
       LoadAll(); search.Focus();
-      Updater.Check(this);
       if (Array.IndexOf(Environment.GetCommandLineArgs(), "--repos") >= 0) tabs.SelectedIndex = 1;   // open on the Repositories tab
     };
     tick.Interval = 60000; tick.Tick += delegate { Fill(); }; tick.Start();   // keep "how long ago" current

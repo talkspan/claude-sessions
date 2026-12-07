@@ -8,7 +8,16 @@ Conversations are read from `%USERPROFILE%\.claude\projects` (one `.jsonl` file 
 
 Run `build.cmd`. It uses the C# compiler that ships with Windows (.NET Framework 4, C# 5), so nothing needs installing. It produces `ClaudeSessions.exe`.
 
+## Updates
+
+On start the app asks GitHub for the newest release. If it is newer, the app downloads it, swaps itself and offers to restart.
+
+To publish an update: raise `AssemblyVersion` in `Update.cs`, commit, push, then run `release.cmd` (needs the GitHub CLI, `gh`).
+
 ## Files
+
+- `Update.cs` — the self-update check
+- `release.cmd` — builds and publishes a GitHub release
 
 - `ClaudeSessions.cs`, `Repos.cs` — the app
 - `ClaudeSessions.ico` — its icon
